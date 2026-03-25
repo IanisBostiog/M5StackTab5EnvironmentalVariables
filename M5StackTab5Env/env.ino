@@ -12,9 +12,9 @@
 #define BRIGHTNESS 0 
 #define SEALEVELPRESSURE_HPA (1013.25)
 
-const char* ssid = "AII5";
-const char* password = "wifiACEa25";
-const char* url = "https://ianisfcn-gjcmggecd4bba2dr.francecentral-01.azurewebsites.net/api/InsertSensorData?code=XIvSWykHSin97sPPZXYNy5eGTT7xB9av3kXIRL1VxGzJAzFuus_GMw==";
+const char* ssid = "";
+const char* password = "";
+const char* url = "";
 
 CRGB leds[NUM_LEDS];
 Adafruit_BME680 bme;
