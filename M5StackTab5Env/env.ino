@@ -19,20 +19,13 @@ const char* url = "";
 CRGB leds[NUM_LEDS];
 Adafruit_BME680 bme;
 
-// ====== STATE ======
 enum State { STATE_MENU, STATE_FP, STATE_HR, STATE_SENS };
 State currentState = STATE_MENU;
-
-// ====== BUTTONS ======
 LGFX_Button btnFP, btnHR, btnSENS;
-
-// ====== SCREEN SIZE ======
 int w, h;
 
-// ====== ENV ======
 float lastHumidity = -1;
 
-// ================= IAQ FUNCTION =================
 float calculateIAQPercent(float gas_resistance, float humidity) {
     static float gasBaseline = 0;
     static int readingsCount = 0;
@@ -57,7 +50,6 @@ float calculateIAQPercent(float gas_resistance, float humidity) {
     return iaqPercent;
 }
 
-// ================= LED FUNCTION =================
 void updateLEDs(float iaqPercent) {
     CRGB color;
     if (iaqPercent > 80) color = CRGB::Green;
@@ -68,8 +60,6 @@ void updateLEDs(float iaqPercent) {
     fill_solid(leds, NUM_LEDS, color);
     FastLED.show();
 }
-
-// ================= FETCH FUNCTION =================
 void fetchSensorData() {
     if (WiFi.status() != WL_CONNECTED) {
         Serial.println("WiFi not connected!");
@@ -105,7 +95,6 @@ void fetchSensorData() {
     http.end();
 }
 
-// ================= TASK =================
 void sensorTask(void* pvParameters) {
     while (true) {
         fetchSensorData();
@@ -113,7 +102,6 @@ void sensorTask(void* pvParameters) {
     }
 }
 
-// ================= SETUP =================
 void setup() {
     auto cfg = M5.config();
     M5.begin(cfg);
@@ -159,11 +147,9 @@ void setup() {
     drawMenu();
     clearRightPanel(TFT_BLACK);
 
-    // Creează task-ul FreeRTOS pentru fetch-ul senzorului
     xTaskCreate(sensorTask, "Sensor Task", 4096, NULL, 1, NULL);
 }
 
-// ================= LOOP =================
 void loop() {
     M5.update();
     auto t = M5.Touch.getDetail();
@@ -231,7 +217,6 @@ void updateSensorValues() {
     updateHumidityPie(bme.humidity);
 }
 
-// ====== FP ======
 void drawFP() {
     clearRightPanel(TFT_WHITE);
     M5.Lcd.setTextColor(TFT_BLACK, TFT_WHITE);
@@ -239,7 +224,6 @@ void drawFP() {
     M5.Lcd.drawString("FINGERPRINT PANEL", 450, 50);
 }
 
-// ====== HR ======
 void drawHR() {
     clearRightPanel(TFT_WHITE);
     M5.Lcd.setTextColor(TFT_BLACK, TFT_WHITE);
@@ -247,7 +231,6 @@ void drawHR() {
     M5.Lcd.drawString("HEART RATE PANEL", 450, 50);
 }
 
-// ====== PIE ======
 void drawHumidityPie(int cx, int cy, int r, float humidity) {
     humidity = constrain(humidity, 0, 100);
     int angle = (int)(humidity * 360.0 / 100.0);
